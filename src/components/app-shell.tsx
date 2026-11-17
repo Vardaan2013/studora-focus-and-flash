@@ -28,7 +28,7 @@ const NAV = [
   { to: "/focus", label: "Focus Room", icon: Timer },
 ] as const;
 
-function NavList({ onNavigate }: { onNavigate?: () => void }) {
+function NavList({ onNavigate }: { onNavigate?: (() => void) | undefined }) {
   return (
     <nav className="flex flex-col gap-1">
       {NAV.map(({ to, label, icon: Icon }) => (
@@ -50,7 +50,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
+function SidebarInner({ onNavigate }: { onNavigate?: (() => void) | undefined }) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { data: user } = useQuery(userQuery);

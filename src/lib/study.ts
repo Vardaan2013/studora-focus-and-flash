@@ -49,7 +49,7 @@ export function toISODate(d: Date) {
 }
 
 export function daysUntil(isoDate: string, today: Date = new Date()) {
-  const [y, m, d] = isoDate.split("-").map(Number);
+  const [y = 1970, m = 1, d = 1] = isoDate.split("-").map(Number);
   const target = new Date(y, m - 1, d);
   const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   return Math.round((target.getTime() - start.getTime()) / 86_400_000);

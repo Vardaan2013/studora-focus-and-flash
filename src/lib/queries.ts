@@ -29,7 +29,9 @@ export const profileQuery = queryOptions({
   queryFn: async () => {
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) return null;
-    return must(await supabase.from("profiles").select("*").eq("id", u.user.id).maybeSingle());
+    const res = await supabase.from("profiles").select("*").eq("id", u.user.id).maybeSingle();
+    if (res.error) throw new Error(res.error.message);
+    return res.data as Profile | null;
   },
 });
 
