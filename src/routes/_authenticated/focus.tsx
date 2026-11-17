@@ -77,23 +77,30 @@ function FocusRoom() {
     [reminders],
   );
 
-  const finishPhase = useCallback(async () => {
+  // finished = the timer ran out; skipping early only logs the minutes actually focused.
+  const finishPhase = useCallback(async (finished: boolean) => {
+    const left = endAt.current ? Math.max(0, Math.round((endAt.current - Date.now()) / 1000)) : remaining;
     setRunning(false);
     endAt.current = null;
     let completed = blocks;
     if (phase === "focus") {
-      completed = blocks + 1;
-      setBlocks(completed);
-      const { error } = await supabase.from("focus_sessions").insert({ duration_minutes: durations.focus, subject_id: subjectId });
-      if (error) toast.error("Couldn't save session: " + error.message);
-      qc.invalidateQueries({ queryKey: ["focus_sessions"] });
+      if (finished) {
+        completed = blocks + 1;
+        setBlocks(completed);
+      }
+      const minutes = finished ? durations.focus : Math.floor((durations.focus * 60 - left) / 60);
+      if (minutes >= 1) {
+        const { error } = await supabase.from("focus_sessions").insert({ duration_minutes: minutes, subject_id: subjectId });
+        if (error) toast.error("Couldn't save session: " + error.message);
+        qc.invalidateQueries({ queryKey: ["focus_sessions"] });
+      }
     }
     const next = nextPhase(phase, completed);
     setPhase(next);
     setRemaining(durations[next] * 60);
     if (next === "focus") notify("Break's over", "Ready for another focus block?");
     else notify("Time for a break", next === "long" ? `Great streak! Take ${durations.long} minutes.` : `Stretch and rest for ${durations.short} minutes.`);
-  }, [blocks, phase, durations, subjectId, qc, notify]);
+  }, [blocks, phase, durations, subjectId, qc, notify, remaining]);
 
   useEffect(() => {
     if (!running) return;
@@ -101,7 +108,7 @@ function FocusRoom() {
       if (!endAt.current) return;
       const left = Math.max(0, Math.round((endAt.current - Date.now()) / 1000));
       setRemaining(left);
-      if (left === 0) finishPhase();
+      if (left === 0) finishPhase(true);
     }, 250);
     return () => clearInterval(id);
   }, [running, finishPhase]);
@@ -190,7 +197,7 @@ function FocusRoom() {
               <Button variant="electric" className="h-16 w-40 rounded-full text-base" onClick={toggle}>
                 {running ? <><Pause /> Pause</> : <><Play /> {remaining === total ? "Start" : "Resume"}</>}
               </Button>
-              <Button variant="glass" size="icon" className="size-12 rounded-full" onClick={finishPhase} aria-label="Skip to next phase"><SkipForward /></Button>
+              <Button variant="glass" size="icon" className="size-12 rounded-full" onClick={() => finishPhase(false)} aria-label="Skip to next phase"><SkipForward /></Button>
             </div>
           </div>
         </section>

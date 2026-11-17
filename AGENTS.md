@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- App pages live under `src/routes/_authenticated/` (client-only gate + sidebar shell in its `route.tsx`); `/`, `/auth`, `/reset-password` are the only public pages. Why: all study data is private per student.
+- Plain table reads/writes go straight from the browser through the generated Cloud client with per-user RLS, wrapped in `queryOptions` in `src/lib/queries.ts`. Why: one place for query keys and invalidation.
+- AI calls only go through `src/lib/ai.functions.ts` (auth-required server functions) using the `generateStructured` helper in `src/lib/ai.server.ts` (streamed, strict JSON schema). Why: keeps the AI key server-side and only signed-in users spend credits.
+- Pure study rules (quiz scoring, focus phases, flashcard difficulty, revision threshold) live in `src/lib/study.ts` with tests in `src/test/study.test.ts`. Why: rules stay testable and shared across pages.
+- Subject colours are stored as chart token names (`chart-1`…`chart-5`) and mapped to classes in `src/components/subject-dot.tsx`. Why: no hardcoded colours outside the design system.

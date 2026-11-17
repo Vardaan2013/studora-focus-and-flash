@@ -63,7 +63,7 @@ function Analytics() {
     <div className="space-y-6">
       <PageHeader eyebrow="Performance Analytics" title="How you're doing" description="Your quiz results, focus time and tasks — and exactly what to revise next." />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Average quiz score" value={overall === null ? "—" : `${overall}%`} icon={<Target className="size-4" />} />
         <StatCard label="Quizzes taken" value={attempts.length} icon={<BrainCircuit className="size-4" />} />
         <StatCard label="Focus this week" value={formatMinutes(weekFocus)} icon={<Clock className="size-4" />} />

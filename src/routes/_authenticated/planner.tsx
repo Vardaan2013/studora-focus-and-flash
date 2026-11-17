@@ -67,7 +67,7 @@ function Planner() {
         actions={<TaskDialog />}
       />
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
+      <div className="grid gap-6 2xl:grid-cols-[1fr_320px]">
         <section className="rounded-2xl border bg-card p-5 shadow-card">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
@@ -91,13 +91,13 @@ function Planner() {
             </div>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-7">
+          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-7">
             {days.map((d) => {
               const iso = toISODate(d);
               const list = tasks.filter((t) => t.due_date === iso);
               const isToday = iso === today;
               return (
-                <div key={iso} className={cn("min-h-40 rounded-xl border p-2.5", isToday ? "border-electric/50 bg-electric-soft/60" : "bg-muted/40")}>
+                <div key={iso} className={cn("min-h-40 min-w-0 rounded-xl border p-2", isToday ? "border-electric/50 bg-electric-soft/60" : "bg-muted/40")}>
                   <div className="mb-2 flex items-baseline justify-between px-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{format(d, "EEE")}</span>
                     <span className={cn("font-display text-sm font-bold", isToday && "text-electric")}>{format(d, "d")}</span>
@@ -145,7 +145,7 @@ function Planner() {
           </div>
         </section>
 
-        <div className="space-y-6">
+        <div className="grid gap-6 md:grid-cols-2 2xl:grid-cols-1 2xl:content-start">
           <SubjectsPanel />
           <ExamsPanel />
         </div>

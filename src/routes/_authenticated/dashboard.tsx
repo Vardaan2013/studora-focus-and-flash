@@ -143,7 +143,7 @@ function Dashboard() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Focused today" value={formatMinutes(focusToday)} hint={`Goal: ${formatMinutes(goal)}`} icon={<Flame className="size-4" />} />
         <StatCard label="Tasks done this week" value={weekTasksDone} hint={`${tasks.filter((t) => !t.completed).length} still open`} icon={<CheckCircle2 className="size-4" />} />
         <StatCard label="Upcoming exams" value={upcomingExams.length} hint={upcomingExams[0] ? `Next in ${daysUntil(upcomingExams[0].exam_date)} days` : "None scheduled"} icon={<GraduationCap className="size-4" />} />
