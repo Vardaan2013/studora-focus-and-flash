@@ -167,7 +167,7 @@ function FocusRoom() {
   return (
     <div>
       <PageHeader eyebrow="Focus Room" title="Deep work, one block at a time" description="Pomodoro sessions with break reminders. Every finished focus block counts toward your daily goal." />
-      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
         <section className="relative overflow-hidden rounded-3xl bg-gradient-navy p-6 shadow-elevated sm:p-10">
           <div className="absolute inset-0 bg-grid opacity-40" />
           <div className={cn("absolute top-1/2 left-1/2 size-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-opacity", phase === "focus" ? "bg-electric/25" : "bg-chart-5/20", running ? "opacity-100" : "opacity-50")} />

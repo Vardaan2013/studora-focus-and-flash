@@ -67,7 +67,7 @@ function Planner() {
         actions={<TaskDialog />}
       />
 
-      <div className="grid gap-6 2xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-6 2xl:grid-cols-[1fr_320px]">
         <section className="rounded-2xl border bg-card p-5 shadow-card">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
@@ -108,24 +108,26 @@ function Planner() {
                       return (
                         <div key={t.id} className="group relative rounded-lg border bg-card p-2 text-xs shadow-sm">
                           <span className={cn("absolute inset-y-2 left-0 w-1 rounded-r", subjectColorClass(s?.color))} />
-                          <div className="flex items-start gap-2 pl-1.5">
-                            <Checkbox className="mt-0.5" checked={t.completed} onCheckedChange={() => toggle.mutate(t)} aria-label={`Complete ${t.title}`} />
-                            <div className="min-w-0 flex-1">
-                              <p className={cn("font-semibold leading-snug", t.completed && "text-muted-foreground line-through")}>{t.title}</p>
-                              <p className="mt-0.5 text-muted-foreground">
-                                {t.start_time ? t.start_time.slice(0, 5) + " · " : ""}
+                          <div className="min-w-0 pl-1.5">
+                            <div className="flex items-center gap-1.5">
+                              <Checkbox className="shrink-0" checked={t.completed} onCheckedChange={() => toggle.mutate(t)} aria-label={`Complete ${t.title}`} />
+                              <span className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground">
+                                {t.start_time ? `${t.start_time.slice(0, 5)} · ` : ""}
                                 {formatMinutes(t.duration_minutes)}
-                                {t.kind === "assignment" && " · Assignment"}
-                              </p>
-                              {t.chapter && <p className="truncate text-muted-foreground">{t.chapter}</p>}
+                              </span>
+                              <button
+                                onClick={() => removeTask(t.id)}
+                                className="shrink-0 text-muted-foreground opacity-60 transition-opacity group-hover:opacity-100 hover:text-destructive"
+                                aria-label={`Delete ${t.title}`}
+                              >
+                                <Trash2 className="size-3" />
+                              </button>
                             </div>
-                            <button
-                              onClick={() => removeTask(t.id)}
-                              className="text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-destructive"
-                              aria-label={`Delete ${t.title}`}
-                            >
-                              <Trash2 className="size-3.5" />
-                            </button>
+                            <p className={cn("mt-1.5 font-semibold leading-snug [overflow-wrap:anywhere]", t.completed && "text-muted-foreground line-through")}>{t.title}</p>
+                            {t.chapter && <p className="truncate text-[11px] text-muted-foreground">{t.chapter}</p>}
+                            {t.kind === "assignment" && (
+                              <span className="mt-1 inline-block rounded bg-warning-soft px-1.5 py-0.5 text-[10px] font-bold text-warning">Assignment</span>
+                            )}
                           </div>
                         </div>
                       );
@@ -145,7 +147,7 @@ function Planner() {
           </div>
         </section>
 
-        <div className="grid gap-6 md:grid-cols-2 2xl:grid-cols-1 2xl:content-start">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-1 2xl:content-start">
           <SubjectsPanel />
           <ExamsPanel />
         </div>

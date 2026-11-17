@@ -177,13 +177,13 @@ function QuizPage() {
     return (
       <div>
         <PageHeader eyebrow="AI Quiz Generator" title="Test yourself on anything" description="Pick a topic and difficulty — the AI writes the questions, scores your answers and explains every one." />
-        <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
           <form onSubmit={start} className="space-y-6 rounded-2xl border bg-card p-6 shadow-card sm:p-8">
             <div className="space-y-2">
               <Label htmlFor="topic">Topic</Label>
               <Input id="topic" className="h-12 text-base" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. Photosynthesis, World War II causes, Integration by parts" />
             </div>
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Subject (for analytics)</Label>
                 <SubjectSelect value={subjectId} onChange={setSubjectId} />

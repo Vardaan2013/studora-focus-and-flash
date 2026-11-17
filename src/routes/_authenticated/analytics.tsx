@@ -70,7 +70,7 @@ function Analytics() {
         <StatCard label="Tasks done this week" value={weekTasks} icon={<CheckCircle2 className="size-4" />} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="rounded-2xl border bg-card p-6 shadow-card">
           <h2 className="mb-1 text-lg font-bold">Subject-wise performance</h2>
           <p className="mb-4 text-sm text-muted-foreground">Average quiz score per subject</p>
@@ -114,7 +114,7 @@ function Analytics() {
         </section>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
         <section className="rounded-2xl border bg-card p-6 shadow-card">
           <h2 className="mb-1 text-lg font-bold">Weekly progress</h2>
           <p className="mb-4 text-sm text-muted-foreground">Focus minutes and completed tasks, last 7 days</p>

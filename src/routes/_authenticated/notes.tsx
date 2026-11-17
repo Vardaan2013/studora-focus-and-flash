@@ -52,7 +52,7 @@ function NotesPage() {
         description="Upload or paste notes — get a summary, the key points and practice questions in seconds."
         actions={<Button variant="electric" onClick={() => setSelectedId("new")}><Plus /> New notes</Button>}
       />
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_1fr]">
         <aside className="space-y-2">
           {notes.length === 0 && <p className="px-1 text-sm text-muted-foreground">Your saved notes will appear here.</p>}
           {notes.map((n) => {
@@ -228,7 +228,7 @@ function NoteView({ note, onDeleted }: { note: Note; onDeleted: () => void }) {
               <p className="whitespace-pre-line leading-relaxed text-navy-foreground">{note.summary}</p>
             </div>
           </section>
-          <div className="grid gap-6 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <section className="rounded-2xl border bg-card p-6 shadow-card">
               <h3 className="mb-4 flex items-center gap-2 text-lg font-bold"><Lightbulb className="size-5 text-electric" /> Key points</h3>
               <ul className="space-y-3">

@@ -150,7 +150,7 @@ function Dashboard() {
         <StatCard label="Recent quiz average" value={recentAvg === null ? "—" : `${recentAvg}%`} hint={`${difficult} difficult flashcards`} icon={<Target className="size-4" />} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section className="rounded-2xl border bg-card p-6 shadow-card lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-bold">Today's study schedule</h2>
@@ -167,9 +167,9 @@ function Dashboard() {
               {todays.map((t) => {
                 const s = t.subject_id ? subjectById.get(t.subject_id) : undefined;
                 return (
-                  <li key={t.id} className="flex items-center gap-4 py-3">
+                  <li key={t.id} className="flex items-center gap-3 py-3 sm:gap-4">
                     <Checkbox checked={t.completed} onCheckedChange={() => toggle.mutate(t)} aria-label={`Complete ${t.title}`} />
-                    <div className="w-14 shrink-0 font-display text-sm font-semibold text-muted-foreground">
+                    <div className="w-11 shrink-0 font-display sm:w-14 text-sm font-semibold text-muted-foreground">
                       {t.start_time ? t.start_time.slice(0, 5) : "Any"}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -192,7 +192,7 @@ function Dashboard() {
         <DailyGoalCard goal={goal} focusToday={focusToday} pct={goalPct} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section className="rounded-2xl border bg-card p-6 shadow-card">
           <h2 className="mb-4 text-lg font-bold">Upcoming examinations</h2>
           {upcomingExams.length === 0 ? (

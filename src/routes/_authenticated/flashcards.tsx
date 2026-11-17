@@ -180,7 +180,7 @@ function GeneratePanel({ onSaved }: { onSaved: () => void }) {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <div className="space-y-4 rounded-2xl border bg-card p-6 shadow-card">
         <div className="space-y-2">
           <Label htmlFor="notes">Your notes</Label>
