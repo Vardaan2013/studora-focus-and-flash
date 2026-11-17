@@ -97,7 +97,7 @@ function Planner() {
               const list = tasks.filter((t) => t.due_date === iso);
               const isToday = iso === today;
               return (
-                <div key={iso} className={cn("min-h-40 min-w-0 rounded-xl border p-2", isToday ? "border-electric/50 bg-electric-soft/60" : "bg-muted/40")}>
+                <div key={iso} className={cn("min-w-0 rounded-xl border p-2 md:min-h-40", isToday ? "border-electric/50 bg-electric-soft/60" : "bg-muted/40")}>
                   <div className="mb-2 flex items-baseline justify-between px-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{format(d, "EEE")}</span>
                     <span className={cn("font-display text-sm font-bold", isToday && "text-electric")}>{format(d, "d")}</span>
@@ -111,9 +111,8 @@ function Planner() {
                           <div className="min-w-0 pl-1.5">
                             <div className="flex items-center gap-1.5">
                               <Checkbox className="shrink-0" checked={t.completed} onCheckedChange={() => toggle.mutate(t)} aria-label={`Complete ${t.title}`} />
-                              <span className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground">
-                                {t.start_time ? `${t.start_time.slice(0, 5)} · ` : ""}
-                                {formatMinutes(t.duration_minutes)}
+                              <span className="min-w-0 flex-1 truncate text-[11px] font-semibold text-muted-foreground">
+                                {t.start_time ? t.start_time.slice(0, 5) : ""}
                               </span>
                               <button
                                 onClick={() => removeTask(t.id)}
@@ -124,7 +123,10 @@ function Planner() {
                               </button>
                             </div>
                             <p className={cn("mt-1.5 font-semibold leading-snug [overflow-wrap:anywhere]", t.completed && "text-muted-foreground line-through")}>{t.title}</p>
-                            {t.chapter && <p className="truncate text-[11px] text-muted-foreground">{t.chapter}</p>}
+                            <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                              {formatMinutes(t.duration_minutes)}
+                              {t.chapter ? ` · ${t.chapter}` : ""}
+                            </p>
                             {t.kind === "assignment" && (
                               <span className="mt-1 inline-block rounded bg-warning-soft px-1.5 py-0.5 text-[10px] font-bold text-warning">Assignment</span>
                             )}
