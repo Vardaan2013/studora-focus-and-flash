@@ -9,6 +9,6 @@
 - [x] Performance Analytics
 - [x] Focus Room
 
-- [ ] PDF, Word and text uploads for quizzes, flashcards and Notes
-- [ ] Welcome, first subject and starter study plan for new students
-- [ ] Verify document generation and onboarding end to end
+- [x] PDF, Word and text uploads for quizzes, flashcards and Notes
+- [x] Welcome, first subject and starter study plan for new students
+- [x] Verify document generation and onboarding end to end

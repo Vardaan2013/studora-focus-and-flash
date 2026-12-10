@@ -26,7 +26,7 @@ export async function extractDocument(file: File, maxCharacters: number): Promis
     const pdfjs = await import("pdfjs-dist");
     const worker = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
     pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
-    const loading = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
+    const loading = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
     try {
       const pdf = await loading.promise;
       if (pdf.numPages > 100) throw new Error("Upload a PDF with 100 pages or fewer.");
