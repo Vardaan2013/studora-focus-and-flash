@@ -17,6 +17,7 @@ import { PageHeader } from "@/components/page-header";
 import { SubjectSelect } from "@/components/subject-select";
 import { SubjectDot } from "@/components/subject-dot";
 import { cn } from "@/lib/utils";
+import { DocumentUpload } from "@/components/document-upload";
 
 export const Route = createFileRoute("/_authenticated/quiz")({
   head: () => ({
@@ -63,6 +64,8 @@ function QuizPage() {
   const grade = useServerFn(gradeWrittenAnswers);
 
   const [topic, setTopic] = useState("");
+  const [source, setSource] = useState("");
+  const [reading, setReading] = useState(false);
   const [subjectId, setSubjectId] = useState<string | null>(null);
   const [difficulty, setDifficulty] = useState<Difficulty>("medium");
   const [format, setFormat] = useState<Format>("mixed");
@@ -80,7 +83,7 @@ function QuizPage() {
     if (topic.trim().length < 2) { toast.error("Enter a topic for your quiz."); return; }
     setLoading(true);
     try {
-      const res = await generate({ data: { topic: topic.trim(), difficulty, count, format } });
+      const res = await generate({ data: { topic: topic.trim(), difficulty, count, format, source } });
       setQuestions(res.questions);
       setAnswers(res.questions.map(() => null));
       setIdx(0);
@@ -183,6 +186,12 @@ function QuizPage() {
               <Label htmlFor="topic">Topic</Label>
               <Input id="topic" className="h-12 text-base" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. Photosynthesis, World War II causes, Integration by parts" />
             </div>
+            <div className="space-y-3">
+              <Label htmlFor="quiz-source">Study material (optional)</Label>
+              <DocumentUpload maxCharacters={40000} disabled={loading} onBusyChange={setReading} onLoaded={(text, name) => { setSource(text); if (!topic) setTopic(name.slice(0, 300)); }} />
+              <Textarea id="quiz-source" className="min-h-40" maxLength={40000} value={source} onChange={(e) => setSource(e.target.value)} placeholder="Paste notes or upload a document to create a quiz from your material…" disabled={loading || reading} />
+              <p className="text-xs text-muted-foreground">{source.length.toLocaleString()} / 40,000 characters</p>
+            </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Subject (for analytics)</Label>
@@ -201,7 +210,7 @@ function QuizPage() {
               <Label>Question types</Label>
               <Segmented value={format} onChange={setFormat} options={[{ v: "mixed", l: "Mixed" }, { v: "mcq", l: "Multiple choice" }, { v: "written", l: "Written" }]} />
             </div>
-            <Button type="submit" variant="electric" size="lg" className="w-full" disabled={loading}>
+            <Button type="submit" variant="electric" size="lg" className="w-full" disabled={loading || reading}>
               {loading ? <><Loader2 className="animate-spin" /> Writing your quiz…</> : <><Sparkles /> Generate quiz</>}
             </Button>
           </form>
@@ -257,7 +266,8 @@ function QuizPage() {
     );
   }
 
-  const q = questions[idx] ?? questions[0]!;
+  const q = questions[idx] ?? questions[0];
+  if (!q) return null;
   const answered = answers.filter((a) => a !== null && a !== "").length;
   return (
     <div className="mx-auto max-w-3xl">

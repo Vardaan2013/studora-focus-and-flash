@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { format } from "date-fns";
 import { BookOpenText, FileUp, Layers, Lightbulb, ListChecks, Loader2, Plus, Sparkles, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -17,6 +17,7 @@ import { EmptyState, PageHeader } from "@/components/page-header";
 import { SubjectSelect } from "@/components/subject-select";
 import { SubjectDot } from "@/components/subject-dot";
 import { cn } from "@/lib/utils";
+import { DocumentUpload } from "@/components/document-upload";
 
 export const Route = createFileRoute("/_authenticated/notes")({
   head: () => ({
@@ -87,20 +88,11 @@ function NotesPage() {
 function NoteEditor({ onSaved }: { onSaved: (id: string) => void }) {
   const qc = useQueryClient();
   const analyze = useServerFn(analyzeNotes);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [reading, setReading] = useState(false);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [subjectId, setSubjectId] = useState<string | null>(null);
   const [busy, setBusy] = useState<"save" | "ai" | null>(null);
-
-  async function onFile(f: File | undefined) {
-    if (!f) return;
-    if (f.size > 1_000_000) { toast.error("That file is too large. Use a text file under 1 MB."); return; }
-    const text = await f.text();
-    setContent(text);
-    if (!title) setTitle(f.name.replace(/\.[^.]+$/, ""));
-    toast.success(`Loaded ${f.name}`);
-  }
 
   async function save(withAi: boolean) {
     if (content.trim().length < 20) { toast.error("Add at least a few sentences of notes."); return; }
@@ -139,19 +131,16 @@ function NoteEditor({ onSaved }: { onSaved: (id: string) => void }) {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <Label htmlFor="n-content">Notes</Label>
-          <input ref={fileRef} type="file" accept=".txt,.md,.markdown,.csv,text/plain" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
-          <Button type="button" variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
-            <FileUp /> Upload text file
-          </Button>
         </div>
-        <Textarea id="n-content" className="min-h-80 font-mono text-sm" value={content} onChange={(e) => setContent(e.target.value)} placeholder="Paste your notes here, or upload a .txt / .md file…" />
+        <DocumentUpload maxCharacters={40000} disabled={!!busy} onBusyChange={setReading} onLoaded={(text, name) => { setContent(text); if (!title) setTitle(name.slice(0, 200)); }} />
+        <Textarea id="n-content" maxLength={40000} disabled={!!busy || reading} className="min-h-80 font-mono text-sm" value={content} onChange={(e) => setContent(e.target.value)} placeholder="Paste your notes here, or upload a PDF, Word or text document…" />
         <p className="text-xs text-muted-foreground">{content.length.toLocaleString()} characters</p>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button variant="electric" onClick={() => save(true)} disabled={!!busy}>
+        <Button variant="electric" onClick={() => save(true)} disabled={!!busy || reading}>
           {busy === "ai" ? <><Loader2 className="animate-spin" /> Analysing…</> : <><Sparkles /> Save & analyse with AI</>}
         </Button>
-        <Button variant="outline" onClick={() => save(false)} disabled={!!busy}>Save only</Button>
+        <Button variant="outline" onClick={() => save(false)} disabled={!!busy || reading}>Save only</Button>
       </div>
     </div>
   );

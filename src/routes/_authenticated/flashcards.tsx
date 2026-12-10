@@ -16,6 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState, PageHeader } from "@/components/page-header";
 import { SubjectSelect } from "@/components/subject-select";
 import { cn } from "@/lib/utils";
+import { DocumentUpload } from "@/components/document-upload";
 
 export const Route = createFileRoute("/_authenticated/flashcards")({
   head: () => ({
@@ -148,6 +149,7 @@ function GeneratePanel({ onSaved }: { onSaved: () => void }) {
   const qc = useQueryClient();
   const gen = useServerFn(generateFlashcards);
   const [text, setText] = useState("");
+  const [reading, setReading] = useState(false);
   const [deck, setDeck] = useState("");
   const [subjectId, setSubjectId] = useState<string | null>(null);
   const [count, setCount] = useState(10);
@@ -184,7 +186,9 @@ function GeneratePanel({ onSaved }: { onSaved: () => void }) {
       <div className="space-y-4 rounded-2xl border bg-card p-6 shadow-card">
         <div className="space-y-2">
           <Label htmlFor="notes">Your notes</Label>
-          <Textarea id="notes" className="min-h-64" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste a chapter, lecture notes or a textbook section…" />
+          <DocumentUpload maxCharacters={20000} disabled={loading} onBusyChange={setReading} onLoaded={(value, name) => { setText(value); setPreview(null); if (!deck) setDeck(name); }} />
+          <Textarea id="notes" className="min-h-64" maxLength={20000} disabled={loading || reading} value={text} onChange={(e) => { setText(e.target.value); setPreview(null); }} placeholder="Paste a chapter, lecture notes or a textbook section…" />
+          <p className="text-xs text-muted-foreground">{text.length.toLocaleString()} / 20,000 characters</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
@@ -200,7 +204,7 @@ function GeneratePanel({ onSaved }: { onSaved: () => void }) {
           <Label htmlFor="cnt">Cards: {count}</Label>
           <input id="cnt" type="range" min={3} max={30} value={count} onChange={(e) => setCount(Number(e.target.value))} className="w-full accent-electric" />
         </div>
-        <Button variant="electric" className="w-full" onClick={run} disabled={loading}>
+        <Button variant="electric" className="w-full" onClick={run} disabled={loading || reading}>
           {loading ? <><Loader2 className="animate-spin" /> Creating cards…</> : <><Sparkles /> Generate flashcards</>}
         </Button>
       </div>

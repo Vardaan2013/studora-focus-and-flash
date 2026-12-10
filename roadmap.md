@@ -8,3 +8,7 @@
 - [x] AI Notes Assistant
 - [x] Performance Analytics
 - [x] Focus Room
+
+- [ ] PDF, Word and text uploads for quizzes, flashcards and Notes
+- [ ] Welcome, first subject and starter study plan for new students
+- [ ] Verify document generation and onboarding end to end

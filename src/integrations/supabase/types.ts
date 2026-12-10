@@ -188,6 +188,7 @@ export type Database = {
           daily_goal_minutes: number
           display_name: string | null
           id: string
+          onboarding_completed: boolean
           updated_at: string
         }
         ComputedFields: never
@@ -196,6 +197,7 @@ export type Database = {
           daily_goal_minutes?: number
           display_name?: string | null
           id: string
+          onboarding_completed?: boolean
           updated_at?: string
         }
         Update: {
@@ -203,6 +205,7 @@ export type Database = {
           daily_goal_minutes?: number
           display_name?: string | null
           id?: string
+          onboarding_completed?: boolean
           updated_at?: string
         }
         Relationships: []
@@ -336,7 +339,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      complete_onboarding: {
+        Args: {
+          p_chapter: string
+          p_minutes: number
+          p_name: string
+          p_start: string
+          p_subject: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

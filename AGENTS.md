@@ -36,3 +36,5 @@ use the editor.
 - AI calls only go through `src/lib/ai.functions.ts` (auth-required server functions) using the `generateStructured` helper in `src/lib/ai.server.ts` (streamed, strict JSON schema). Why: keeps the AI key server-side and only signed-in users spend credits.
 - Pure study rules (quiz scoring, focus phases, flashcard difficulty, revision threshold) live in `src/lib/study.ts` with tests in `src/test/study.test.ts`. Why: rules stay testable and shared across pages.
 - Subject colours are stored as chart token names (`chart-1`…`chart-5`) and mapped to classes in `src/components/subject-dot.tsx`. Why: no hardcoded colours outside the design system.
+- Document extraction is shared by quiz, flashcards and notes and dynamically loads browser PDF/Word readers on upload. Why: private source files stay local and browser dependencies never execute during SSR.
+- New students are gated into onboarding until their profile is complete; the authenticated complete_onboarding RPC saves their subject and starter tasks atomically and idempotently. Why: failed or repeated setup cannot leave partial or duplicate plans.
