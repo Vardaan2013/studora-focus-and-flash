@@ -23,6 +23,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exam_date: string
@@ -63,6 +64,7 @@ export type Database = {
           subject_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           back: string
           correct_count?: number
@@ -107,6 +109,7 @@ export type Database = {
           subject_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           duration_minutes: number
@@ -136,20 +139,21 @@ export type Database = {
           content: string
           created_at: string
           id: string
-          key_points: Json
-          revision_questions: Json
+          key_points: NonNullable<Json>
+          revision_questions: NonNullable<Json>
           subject_id: string | null
           summary: string | null
           title: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
           id?: string
-          key_points?: Json
-          revision_questions?: Json
+          key_points?: NonNullable<Json>
+          revision_questions?: NonNullable<Json>
           subject_id?: string | null
           summary?: string | null
           title: string
@@ -160,8 +164,8 @@ export type Database = {
           content?: string
           created_at?: string
           id?: string
-          key_points?: Json
-          revision_questions?: Json
+          key_points?: NonNullable<Json>
+          revision_questions?: NonNullable<Json>
           subject_id?: string | null
           summary?: string | null
           title?: string
@@ -186,6 +190,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           daily_goal_minutes?: number
@@ -214,6 +219,7 @@ export type Database = {
           total_questions: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           correct_answers: number
           created_at?: string
@@ -261,6 +267,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chapter?: string | null
           completed?: boolean
@@ -307,6 +314,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
